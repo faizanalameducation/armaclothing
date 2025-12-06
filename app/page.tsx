@@ -6,6 +6,8 @@ import { ComingSoonModal } from "@/components/ComingSoonModal";
 import { Search } from "lucide-react";
 import { useState, useRef } from "react";
 import Link from "next/link";
+import { useLanguage } from "@/context/LanguageContext";
+import { translations } from "@/lib/translations";
 
 const CATEGORIES = [
   { id: "abaya", name: "Abaya", image: "/assets/elegance with this royal black dress/elegance with this royal black dress.jpg" },
@@ -18,6 +20,7 @@ const POPULAR_PRODUCTS: Product[] = [
   {
     id: "1",
     title: "Royal Black Dress",
+    title_ar: "فستان أسود ملكي",
     price: 450,
     image_urls: ["/assets/elegance with this royal black dress/elegance with this royal black dress.jpg"],
     rating: 4.8,
@@ -26,6 +29,7 @@ const POPULAR_PRODUCTS: Product[] = [
   {
     id: "2",
     title: "Soft Pink Elegance",
+    title_ar: "أناقة الوردي الناعم",
     price: 320,
     image_urls: ["/assets/elegant dress in soft pink/elegant dress in soft pink.jpg"],
     rating: 4.9,
@@ -34,6 +38,7 @@ const POPULAR_PRODUCTS: Product[] = [
   {
     id: "3",
     title: "Carreau Skirt Set",
+    title_ar: "طقم تنورة كاروهات",
     price: 890,
     image_urls: ["/assets/carreau skirt and cashmer jacket/carreau skirt and cashmer jacket.jpg"],
     rating: 5.0,
@@ -42,6 +47,7 @@ const POPULAR_PRODUCTS: Product[] = [
   {
     id: "4",
     title: "Dark Grey Denim Dress",
+    title_ar: "فستان جينز رمادي غامق",
     price: 550,
     image_urls: ["/assets/Dark grey denim long dress,/Dark grey denim long dress,.jpg"],
     rating: 4.7,
@@ -50,6 +56,7 @@ const POPULAR_PRODUCTS: Product[] = [
   {
     id: "5",
     title: "Beige Silk Abaya",
+    title_ar: "عباية حرير بيج",
     price: 590,
     image_urls: ["/assets/sophisticated and soft look at the same time/sophisticated and soft look at the same time.jpg"],
     rating: 4.9,
@@ -58,6 +65,7 @@ const POPULAR_PRODUCTS: Product[] = [
   {
     id: "6",
     title: "Maroon Velvet Abaya",
+    title_ar: "عباية مخمل مارون",
     price: 650,
     image_urls: ["/assets/maroon-velvet-abaya.jpg"],
     rating: 4.7,
@@ -70,6 +78,16 @@ export default function Home() {
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [isComingSoonOpen, setIsComingSoonOpen] = useState(false);
   const productSectionRef = useRef<HTMLElement>(null);
+  const { language } = useLanguage();
+  const t = translations[language];
+
+  // Dynamic Categories based on language
+  const CATEGORIES = [
+    { id: "abaya", name: t.categories.abaya, image: "/assets/elegance with this royal black dress/elegance with this royal black dress.jpg" },
+    { id: "hijab", name: t.categories.hijab, image: "/assets/SlideShow/1.jpg" },
+    { id: "accessories", name: t.categories.accessories, image: "/assets/SlideShow/2.jpg" },
+    { id: "other", name: t.categories.other, image: "/assets/elegance with this royal black dress/2.jpg" },
+  ];
 
   const filteredProducts = POPULAR_PRODUCTS.filter((product) => {
     const matchesSearch = product.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -102,7 +120,7 @@ export default function Home() {
                 <Search className="w-5 h-5 text-gray-400" />
                 <input
                   type="text"
-                  placeholder="Search for abaya, hijab..."
+                  placeholder={t.topbar.searchPlaceholder}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="bg-transparent flex-1 outline-none text-gray-700 dark:text-gray-200 placeholder:text-gray-400"
@@ -113,7 +131,7 @@ export default function Home() {
             {/* Categories */}
             <section className="mt-10 px-6 md:mt-0 md:px-0">
               <h2 className="text-lg font-bold mb-4 dark:text-white flex items-center gap-2">
-                Categories
+                {t.categories.title}
                 <div className="h-1 w-1 rounded-full bg-primary" />
               </h2>
               <div className="flex gap-6 overflow-x-auto pb-4 scrollbar-hide -mx-6 px-6 md:mx-0 md:px-0 md:grid md:grid-cols-4 md:gap-4">
@@ -149,12 +167,12 @@ export default function Home() {
             {/* Desktop Cart Detail (Hidden on Mobile) */}
             <section className="hidden md:block px-6 md:px-0 mt-6">
               <div className="bg-white dark:bg-gray-900 rounded-2xl p-6 border border-gray-100 dark:border-gray-800 shadow-sm">
-                <h3 className="font-bold text-gray-900 dark:text-white mb-2">Your Shopping Bag</h3>
+                <h3 className="font-bold text-gray-900 dark:text-white mb-2">{t.home.shoppingBag}</h3>
                 <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
-                  You have {filteredProducts.length > 0 ? "items" : "no items"} ready for checkout.
+                  You have {filteredProducts.length > 0 ? t.home.itemsReady : t.home.noItemsReady}
                 </p>
                 <Link href="/cart" className="text-primary text-sm font-bold hover:underline">
-                  View Cart &rarr;
+                  {t.home.viewCart} &rarr;
                 </Link>
               </div>
             </section>
@@ -164,12 +182,12 @@ export default function Home() {
               <div className="bg-gradient-to-r from-gray-200 to-gray-100 dark:from-gray-800 dark:to-gray-900 rounded-2xl p-6 md:p-10 flex items-center justify-between border border-gray-200 dark:border-gray-700 relative overflow-hidden shadow-sm h-full">
                 <div className="absolute -right-10 -top-10 w-32 h-32 bg-gray-300/20 dark:bg-gray-700/20 rounded-full blur-2xl" />
                 <div className="relative z-10">
-                  <p className="text-gray-500 dark:text-gray-400 font-bold text-xs uppercase tracking-wider mb-1">Special Offer</p>
-                  <h3 className="text-xl md:text-3xl font-bold text-gray-900 dark:text-white mb-2">Get 20% Off</h3>
-                  <p className="text-xs md:text-sm text-gray-500 dark:text-gray-400">Use code <span className="font-bold text-primary">ARMA20</span></p>
+                  <p className="text-gray-500 dark:text-gray-400 font-bold text-xs uppercase tracking-wider mb-1">{t.home.specialOffer}</p>
+                  <h3 className="text-xl md:text-3xl font-bold text-gray-900 dark:text-white mb-2">{t.home.getOff}</h3>
+                  <p className="text-xs md:text-sm text-gray-500 dark:text-gray-400">{t.home.useCode} <span className="font-bold text-primary">ARMA20</span></p>
                 </div>
                 <button className="bg-black dark:bg-white text-white dark:text-black px-6 py-3 rounded-xl font-bold text-sm shadow-lg hover:scale-105 transition-transform relative z-10">
-                  Claim Now
+                  {t.home.claimNow}
                 </button>
               </div>
             </section>
@@ -181,29 +199,35 @@ export default function Home() {
           <div className="flex justify-between items-end mb-6">
             <div>
               <h2 className="text-xl font-bold dark:text-white">
-                {searchQuery ? `Search Results` : selectedCategory !== 'all' ? `${selectedCategory.charAt(0).toUpperCase() + selectedCategory.slice(1)}` : "Most Popular"}
+                {searchQuery ? t.home.searchResults : selectedCategory !== 'all' ? `${selectedCategory.charAt(0).toUpperCase() + selectedCategory.slice(1)}` : t.home.mostPopular}
               </h2>
               <p className="text-xs text-gray-400 mt-1">
-                {filteredProducts.length} items found
+                {filteredProducts.length} {t.home.itemsFound}
               </p>
             </div>
             <span
               onClick={() => { setSearchQuery(""); setSelectedCategory("all"); }}
               className="text-primary text-sm font-semibold hover:underline cursor-pointer"
             >
-              See All
+              {t.home.seeAll}
             </span>
           </div>
 
           {filteredProducts.length > 0 ? (
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
               {filteredProducts.map((product) => (
-                <ProductCard key={product.id} product={product} />
+                <ProductCard
+                  key={product.id}
+                  product={{
+                    ...product,
+                    title: language === 'ar' ? (product as any).title_ar || product.title : product.title
+                  }}
+                />
               ))}
             </div>
           ) : (
             <div className="text-center py-10 text-gray-500">
-              No products found.
+              {t.home.noProducts}
             </div>
           )}
         </section>

@@ -15,6 +15,7 @@ export const metadata: Metadata = {
 import { TopBar } from "@/components/TopBar";
 import { CartProvider } from "@/context/CartContext";
 import { ThemeProvider } from "@/context/ThemeContext";
+import { LanguageProvider } from "@/context/LanguageContext";
 
 export default function RootLayout({
   children,
@@ -27,10 +28,12 @@ export default function RootLayout({
         className={`${outfit.variable} antialiased pt-20 overflow-x-hidden`} // Added pt-20 for topbar space
       >
         <ThemeProvider>
-          <CartProvider>
-            <TopBar />
-            {children}
-          </CartProvider>
+          <LanguageProvider>
+            <CartProvider>
+              <TopBar />
+              {children}
+            </CartProvider>
+          </LanguageProvider>
         </ThemeProvider>
       </body>
     </html>

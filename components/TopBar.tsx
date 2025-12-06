@@ -7,11 +7,15 @@ import { Search, ShoppingBag, Sun, Moon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useCart } from "@/context/CartContext";
 import { useTheme } from "@/context/ThemeContext";
+import { useLanguage } from "@/context/LanguageContext";
+import { translations } from "@/lib/translations";
 
 export function TopBar() {
     const pathname = usePathname();
     const { cartCount } = useCart();
     const { theme, toggleTheme } = useTheme();
+    const { language, toggleLanguage } = useLanguage();
+    const t = translations[language];
 
     // Hide on admin pages
     if (pathname.startsWith("/admin")) return null;
@@ -48,6 +52,12 @@ export function TopBar() {
 
                     {/* Right: Theme Toggle & Cart */}
                     <div className="flex items-center gap-1">
+                        <button
+                            onClick={toggleLanguage}
+                            className="p-2 text-xs font-bold text-gray-600 dark:text-gray-300 hover:text-primary transition-colors"
+                        >
+                            {language === "en" ? "AR" : "EN"}
+                        </button>
                         <button
                             onClick={toggleTheme}
                             className="p-2 text-gray-600 dark:text-gray-300 hover:text-primary transition-colors"
@@ -94,7 +104,7 @@ export function TopBar() {
                             <Search className="w-5 h-5 text-gray-400" />
                             <input
                                 type="text"
-                                placeholder="Search for abaya, hijab..."
+                                placeholder={t.topbar.searchPlaceholder}
                                 className="bg-transparent flex-1 outline-none text-gray-900 dark:text-white placeholder:text-gray-400"
                             />
                         </div>
@@ -102,6 +112,12 @@ export function TopBar() {
 
                     {/* Right: Icons */}
                     <div className="flex items-center gap-2">
+                        <button
+                            onClick={toggleLanguage}
+                            className="p-2 text-xs font-bold text-gray-600 dark:text-gray-300 hover:text-primary transition-colors hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full w-8 h-8 flex items-center justify-center"
+                        >
+                            {language === "en" ? "AR" : "EN"}
+                        </button>
                         <button
                             onClick={toggleTheme}
                             className="p-2 text-gray-600 dark:text-gray-300 hover:text-primary transition-colors hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full"

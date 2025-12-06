@@ -2,6 +2,8 @@
 
 import { X } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
+import { translations } from "@/lib/translations";
 
 interface ComingSoonModalProps {
     isOpen: boolean;
@@ -10,6 +12,8 @@ interface ComingSoonModalProps {
 
 export function ComingSoonModal({ isOpen, onClose }: ComingSoonModalProps) {
     const [isVisible, setIsVisible] = useState(false);
+    const { language } = useLanguage();
+    const t = translations[language];
 
     useEffect(() => {
         if (isOpen) {
@@ -53,18 +57,18 @@ export function ComingSoonModal({ isOpen, onClose }: ComingSoonModalProps) {
                     </div>
 
                     <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
-                        Coming Soon
+                        {t.comingSoon.title}
                     </h3>
 
                     <p className="text-gray-500 dark:text-gray-400 mb-8">
-                        We're working hard to bring you this collection. Stay tuned for something amazing!
+                        {t.comingSoon.message}
                     </p>
 
                     <button
                         onClick={onClose}
                         className="w-full bg-black dark:bg-white text-white dark:text-black font-bold py-3 rounded-xl hover:scale-[1.02] active:scale-[0.98] transition-all"
                     >
-                        Got it
+                        {t.comingSoon.gotIt}
                     </button>
                 </div>
             </div>

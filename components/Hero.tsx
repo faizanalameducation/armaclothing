@@ -3,11 +3,15 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useState, useEffect } from "react";
+import { useLanguage } from "@/context/LanguageContext";
+import { translations } from "@/lib/translations";
 
 export function Hero() {
     const [currentSlide, setCurrentSlide] = useState(0);
     const [touchStart, setTouchStart] = useState<number | null>(null);
     const [touchEnd, setTouchEnd] = useState<number | null>(null);
+    const { language } = useLanguage();
+    const t = translations[language];
 
     const slides = [
         "/assets/SlideShow/1.jpg",
@@ -75,7 +79,7 @@ export function Hero() {
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
             <div className="absolute bottom-10 left-0 right-0 flex flex-col items-center text-center px-6">
                 <p className="text-gray-200 text-lg mb-6 drop-shadow-sm font-medium tracking-wide">
-                    Pick Your Modest Clothes At the Perfect Time!
+                    {t.hero.mainText}
                 </p>
                 {/* Dots Indicator */}
                 <div className="flex gap-2 mt-2">

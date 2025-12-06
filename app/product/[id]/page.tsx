@@ -8,6 +8,8 @@ import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import { generateWhatsAppLink, ARMA_PHONE_NUMBER } from "@/lib/utils";
 import { useCart } from "@/context/CartContext";
+import { useLanguage } from "@/context/LanguageContext";
+import { translations } from "@/lib/translations";
 
 // Mock data (in real app, fetch from DB)
 const PRODUCTS: any = {
@@ -24,6 +26,8 @@ const PRODUCTS: any = {
             "/assets/elegance with this royal black dress/5.jpg"
         ],
         rating: 4.8,
+        title_ar: "فستان أسود ملكي",
+        description_ar: "عباية سوداء أنيقة بقماش فاخر، مثالية للاستخدام اليومي والمناسبات الخاصة. تتميز بتطريز دقيق وقصة واسعة مريحة.",
     },
     "2": {
         id: "2",
@@ -37,6 +41,8 @@ const PRODUCTS: any = {
             "/assets/elegant dress in soft pink/4.jpg"
         ],
         rating: 4.9,
+        title_ar: "أناقة الوردي الناعم",
+        description_ar: "حجاب حريري فاخر بلون بيج متعدد الاستخدامات. ناعم، مسامي، وسهل التنسيق لأي مناسبة.",
     },
     "3": {
         id: "3",
@@ -51,6 +57,8 @@ const PRODUCTS: any = {
             "/assets/carreau skirt and cashmer jacket/5.jpg"
         ],
         rating: 5.0,
+        title_ar: "طقم تنورة كاروهات",
+        description_ar: "قفطان فاخر بتطريز ذهبي. مثالي لحفلات الزفاف واحتفالات العيد.",
     },
     "4": {
         id: "4",
@@ -63,6 +71,8 @@ const PRODUCTS: any = {
             "/assets/Dark grey denim long dress,/3.jpg"
         ],
         rating: 4.7,
+        title_ar: "فستان جينز رمادي غامق",
+        description_ar: "قلادة مطلية بالذهب بتصميم بسيط لتكمل إطلالتك المحتشمة.",
     },
 };
 
@@ -71,6 +81,11 @@ export default function ProductDetails() {
     const id = params.id as string;
     const product = PRODUCTS[id] || PRODUCTS["1"]; // Fallback for demo
     const { addToCart } = useCart();
+    const { language } = useLanguage();
+    const t = translations[language];
+
+    const displayTitle = language === 'ar' ? product.title_ar || product.title : product.title;
+    const displayDescription = language === 'ar' ? product.description_ar || product.description : product.description;
 
     const [selectedSize, setSelectedSize] = useState("M");
     const [sizeImage, setSizeImage] = useState<File | null>(null);
@@ -107,10 +122,10 @@ export default function ProductDetails() {
             }
         }
 
-        const message = `I would like to have this [ ${product.title} ]
-${imageUrl ? `with size photo attached: ${imageUrl}` : ""}
+        const message = `${t.product.whatsappMessage} [ ${displayTitle} ]
+${imageUrl ? `${t.product.sizePhotoAttached}: ${imageUrl}` : ""}
 
-Coupon: ARMA20 Applied`;
+${t.product.couponApplied}`;
 
         const link = generateWhatsAppLink(ARMA_PHONE_NUMBER, message);
         window.location.href = link;
@@ -134,7 +149,7 @@ Coupon: ARMA20 Applied`;
                 <Link href="/" className="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition-colors">
                     <ArrowLeft className="w-6 h-6 text-gray-900 dark:text-white" />
                 </Link>
-                <span className="text-sm text-gray-500">Back to Products</span>
+                <span className="text-sm text-gray-500">{t.product.backToProducts}</span>
             </div>
 
             <div className="max-w-7xl mx-auto md:px-6">
@@ -174,26 +189,26 @@ Coupon: ARMA20 Applied`;
 
                         <div className="flex justify-between items-start mb-6">
                             <div className="flex-1 pr-4">
-                                <h1 className="text-3xl md:text-4xl font-bold dark:text-white mb-4 leading-tight font-sans">{product.title}</h1>
+                                <h1 className="text-3xl md:text-4xl font-bold dark:text-white mb-4 leading-tight font-sans">{displayTitle}</h1>
                                 <div className="flex items-center gap-4 mb-6">
                                     <div className="flex items-center gap-1 bg-yellow-400/10 px-2 py-1 rounded-lg">
                                         <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
                                         <span className="font-bold text-yellow-700 dark:text-yellow-400">{product.rating}</span>
                                     </div>
-                                    <span className="text-gray-400 text-sm border-l border-gray-200 pl-4">(120 reviews)</span>
+                                    <span className="text-gray-400 text-sm border-l border-gray-200 pl-4">(120 {t.product.reviews})</span>
                                 </div>
                             </div>
                         </div>
 
                         <p className="text-gray-500 dark:text-gray-400 leading-relaxed mb-8 text-base md:text-lg">
-                            {product.description}
+                            {displayDescription}
                         </p>
 
                         {/* Custom Size Upload */}
                         <div className="mb-8">
                             <h3 className="font-bold mb-3 dark:text-white flex items-center gap-2 text-sm uppercase tracking-wider text-gray-400">
-                                <span>Custom Size</span>
-                                <span className="text-[10px] font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-full normal-case tracking-normal">Recommended</span>
+                                <span>{t.product.customSize}</span>
+                                <span className="text-[10px] font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-full normal-case tracking-normal">{t.product.recommended}</span>
                             </h3>
                             <label className="flex items-center gap-4 p-5 border border-dashed border-gray-300 dark:border-gray-700 rounded-2xl cursor-pointer hover:border-primary hover:bg-primary/5 transition-all group relative overflow-hidden">
                                 <div className="absolute inset-0 bg-gradient-to-r from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -201,8 +216,8 @@ Coupon: ARMA20 Applied`;
                                     <Upload className="w-6 h-6" />
                                 </div>
                                 <div className="flex-1 relative z-10">
-                                    <p className="font-semibold dark:text-gray-200 group-hover:text-primary transition-colors">Attach Size Photo</p>
-                                    <p className="text-xs text-gray-400 mt-0.5">{sizeImage ? sizeImage.name : "Upload a photo for perfect fit"}</p>
+                                    <p className="font-semibold dark:text-gray-200 group-hover:text-primary transition-colors">{t.product.attachPhoto}</p>
+                                    <p className="text-xs text-gray-400 mt-0.5">{sizeImage ? sizeImage.name : t.product.uploadPlaceholder}</p>
                                 </div>
                                 <input type="file" accept="image/*" className="hidden" onChange={handleImageUpload} />
                             </label>
@@ -215,15 +230,16 @@ Coupon: ARMA20 Applied`;
                                     addToCart({
                                         id: product.id,
                                         title: product.title,
+                                        title_ar: product.title_ar,
                                         image: product.image_urls[0],
                                         size: selectedSize,
                                         sizeImage: sizeImage ? URL.createObjectURL(sizeImage) : undefined
                                     });
-                                    alert("Added to cart!");
+                                    alert(t.product.addedToCart);
                                 }}
                                 className="flex-1 bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white py-4 rounded-full font-bold text-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors flex items-center justify-center gap-2"
                             >
-                                <span>Add to Cart</span>
+                                <span>{t.product.addToCart}</span>
                                 <ShoppingBag className="w-5 h-5" />
                             </button>
 
@@ -233,10 +249,10 @@ Coupon: ARMA20 Applied`;
                                 className="flex-1 bg-gradient-to-r from-primary to-[#C5A028] text-white py-4 rounded-full font-bold text-lg shadow-xl shadow-primary/20 hover:shadow-2xl hover:shadow-primary/30 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 transition-all disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                             >
                                 {isUploading ? (
-                                    <span className="animate-pulse">Processing...</span>
+                                    <span className="animate-pulse">{t.product.processing}</span>
                                 ) : (
                                     <>
-                                        <span>Order Now</span>
+                                        <span>{t.product.orderNow}</span>
                                         <ShoppingBag className="w-5 h-5" />
                                     </>
                                 )}

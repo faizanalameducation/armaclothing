@@ -5,6 +5,7 @@ import { createContext, useContext, useState, useEffect, ReactNode } from "react
 export interface CartItem {
     id: string;
     title: string;
+    title_ar?: string;
     image: string;
     size?: string;
     sizeImage?: string; // URL of uploaded size image

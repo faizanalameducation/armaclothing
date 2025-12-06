@@ -5,6 +5,7 @@ import { Star } from "lucide-react";
 export interface Product {
     id: string;
     title: string;
+    title_ar?: string;
     price: number;
     image_urls: string[];
     rating?: number;
